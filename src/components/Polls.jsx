@@ -58,14 +58,13 @@ const Polls = () => {
     };
   }, []);
 
-  console.log(polls)
+  console.log(polls);
   return (
     <div style={{ marginTop: "20px" }}>
       Polls
       {polls.map((poll) => {
-        const alreadyVotedPolls = JSON.parse(
-          localStorage.getItem("pollsVoted"),
-        );
+        const alreadyVotedPolls =
+          JSON.parse(localStorage.getItem("pollsVoted")) || {};
         return (
           <div
             key={poll.id}
@@ -77,16 +76,15 @@ const Polls = () => {
           >
             <p>{poll.title}</p>
             Results:
-            {
-              Object.keys(poll.results).map((optionKey) => {
-                console.log(poll.results[optionKey])
-                return(
-                  <div>
-                    {poll.results[optionKey].value}: {poll.results[optionKey].vote}
-                  </div>
-                )
-              })
-            }
+            {Object.keys(poll.results).map((optionKey) => {
+              console.log(poll.results[optionKey]);
+              return (
+                <div>
+                  {poll.results[optionKey].value}:{" "}
+                  {poll.results[optionKey].vote}
+                </div>
+              );
+            })}
             <fieldset
               disabled={alreadyVotedPolls[poll.id]}
               onChange={(e) => onChangeVote(e, poll.id)}
