@@ -67,16 +67,14 @@ const Polls = () => {
   return (
     <div style={{ marginTop: "20px" }}>
       Polls
-      {polls.map((poll) => {
-        return (
-          <PollsCard
-            poll={poll}
-            alreadyVotedPolls={alreadyVotedPolls}
-            onChangeVote={onChangeVote}
-            key={poll.id}
-          />
-        );
-      })}
+      {polls.map((poll) => (
+        <PollsCard
+          poll={poll}
+          alreadyVotedPolls={alreadyVotedPolls}
+          onChangeVote={onChangeVote}
+          key={poll.id}
+        />
+      ))}
     </div>
   );
 };
